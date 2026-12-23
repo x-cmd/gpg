@@ -3,10 +3,24 @@ id: x-gpg-4-gpg-uid-naming-conventions
 <data>:
   - name:
       en: software-distribution-and-code-signing
+      es: "distribución de software y firma de código"
+      ja: "ソフトウェア配布とコード署名"
+      de: "Softwaredistribution und Code-Signing"
+      ko: "소프트웨어 배포 및 코드 서명"
+      pl: "dystrybucja oprogramowania i podpisywanie kodu"
+      pt-br: "distribuição de software e assinatura de código"
+      pt-pt: "distribuição de software e assinatura de código"
     qa:
       - id: what-is-gpg-vs-key
         question:
           en: GPG software vs. GPG Key — what's the technical relationship?
+          es: "El software GPG frente a la clave GPG: ¿qué relación técnica hay entre ellos?"
+          ja: "GPG ソフトウェアと GPG 鍵は、技術的にどのような関係にあるのか？"
+          de: "GPG-Software vs. GPG Key — wie hängen die beiden technisch zusammen?"
+          ko: "GPG 소프트웨어와 GPG Key는 기술적으로 어떤 관계입니까?"
+          pl: "Oprogramowanie GPG a klucz GPG — jaki jest między nimi związek techniczny?"
+          pt-br: "Software GPG vs. chave GPG — qual é a relação técnica entre eles?"
+          pt-pt: "Software GPG vs. chave GPG — qual é a relação técnica?"
         answer:
           en: |
             The UID (User ID) is the human-readable label attached
@@ -18,6 +32,13 @@ id: x-gpg-4-gpg-uid-naming-conventions
             math: same fingerprint, same key bits, same
             signature validity. The choice is purely about
             display and (sometimes) legal clarity.
+          es: "El UID (User ID) es la etiqueta legible por humanos asociada a un par de claves GPG: está en el paquete de clave pública junto al material criptográfico, pero *no* forma parte de ese material. Que escribas el UID como «Acme (Official Key)», «Acme®» o «Acme™» no cambia en absoluto las matemáticas de la firma: misma huella, mismos bits de clave, misma validez de la firma. La elección es puramente una cuestión de presentación y (a veces) de claridad legal."
+          ja: "UID（User ID）は、GPG の鍵ペアに付ける人間が読むためのラベルです。公開鍵パケット内に暗号データと並んで格納されますが、暗号データそのものの一部では*ありません*。UID を「Acme (Official Key)」「Acme®」「Acme™」のどれにしても、署名の計算にはまったく影響しません。フィンガープリントも鍵のビット列も署名の有効性も同じです。どれを選ぶかは、表示と（場合によっては）法的な明確さだけの問題です。"
+          de: "Die UID (User ID) ist die menschenlesbare Bezeichnung, die an ein GPG-Schlüsselpaar angehängt ist — sie liegt im Public-Key-Paket neben dem kryptografischen Material, ist aber selbst *nicht* Teil dieses Materials. Ob Sie die UID als „Acme (Official Key)“, „Acme®“ oder „Acme™“ schreiben, macht für die Signaturmathematik keinerlei Unterschied: gleicher Fingerprint, gleiche Schlüsselbits, gleiche Signaturgültigkeit. Die Wahl betrifft ausschließlich die Darstellung und (manchmal) die rechtliche Klarheit."
+          ko: "UID(User ID)는 GPG 키 쌍에 붙는 사람이 읽을 수 있는 레이블입니다. 공개키 패킷 안에 암호 자료와 함께 들어 있지만, 암호 자료 자체의 일부는 *아닙니다*. UID를 \"Acme (Official Key)\", \"Acme®\", \"Acme™\" 중 무엇으로 쓰든 서명 연산에는 아무런 차이가 없습니다. 지문도, 키 비트도, 서명의 유효성도 같습니다. 이 선택은 순전히 표시 방식과 (경우에 따라) 법적 명확성의 문제입니다."
+          pl: "UID (User ID) to czytelna dla człowieka etykieta przypisana do pary kluczy GPG — znajduje się w pakiecie klucza publicznego obok materiału kryptograficznego, ale sama *nie jest* jego częścią. To, czy zapiszesz UID jako „Acme (Official Key)”, „Acme®” czy „Acme™”, nie ma żadnego wpływu na matematykę podpisu: ten sam fingerprint, te same bity klucza, ta sama ważność podpisu. Wybór dotyczy wyłącznie sposobu wyświetlania i (czasem) jasności prawnej."
+          pt-br: "O UID (User ID) é o rótulo legível por humanos vinculado a um par de chaves GPG — ele fica no pacote de chave pública junto com o material criptográfico, mas *não* faz parte do material em si. Escrever o UID como \"Acme (Official Key)\", \"Acme®\" ou \"Acme™\" não faz diferença alguma para a matemática da assinatura: mesmo fingerprint, mesmos bits de chave, mesma validade de assinatura. A escolha diz respeito apenas à exibição e (às vezes) à clareza jurídica."
+          pt-pt: "O UID (User ID) é o rótulo legível por humanos associado a um par de chaves GPG — reside no pacote da chave pública, junto do material criptográfico, mas *não* faz parte desse material. Quer escrevas o UID como «Acme (Official Key)», «Acme®» ou «Acme™», a matemática da assinatura não muda em nada: a mesma impressão digital, os mesmos bits de chave, a mesma validade da assinatura. A escolha é puramente uma questão de apresentação e (por vezes) de clareza jurídica."
         confidence: 9
         reference:
           - docs/4-gpg-uid-naming-conventions.en.md

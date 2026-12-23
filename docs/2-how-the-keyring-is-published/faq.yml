@@ -3,10 +3,24 @@ id: x-gpg-2-publishing-your-own-gpg-keyring
 <data>:
   - name:
       en: software-distribution-and-code-signing
+      es: "distribución de software y firma de código"
+      ja: "ソフトウェア配布とコード署名"
+      de: "Softwaredistribution und Code-Signing"
+      ko: "소프트웨어 배포 및 코드 서명"
+      pl: "dystrybucja oprogramowania i podpisywanie kodu"
+      pt-br: "distribuição de software e assinatura de código"
+      pt-pt: "distribuição de software e assinatura de código"
     qa:
       - id: what-is-gpg-vs-key
         question:
           en: GPG software vs. GPG Key — what's the technical relationship?
+          es: "El software GPG frente a la clave GPG: ¿qué relación técnica hay entre ellos?"
+          ja: "GPG ソフトウェアと GPG 鍵は、技術的にどのような関係にあるのか？"
+          de: "GPG-Software vs. GPG Key — wie hängen die beiden technisch zusammen?"
+          ko: "GPG 소프트웨어와 GPG Key는 기술적으로 어떤 관계입니까?"
+          pl: "Oprogramowanie GPG a klucz GPG — jaki jest między nimi związek techniczny?"
+          pt-br: "Software GPG vs. chave GPG — qual é a relação técnica entre eles?"
+          pt-pt: "Software GPG vs. chave GPG — qual é a relação técnica?"
         answer:
           en: |
             For a publisher, this distinction matters in a
@@ -17,6 +31,13 @@ id: x-gpg-2-publishing-your-own-gpg-keyring
             half stays with whoever signs; the public half is
             what you publish under keyring/<handle>.asc so
             consumers can verify.
+          es: "Para quien publica software, esta distinción tiene una importancia práctica: gpg (el ejecutable) es lo que invocas para generar claves, firmar artefactos y exportar la mitad pública. El par de claves (la credencial de datos) es aquello sobre lo que operas: la mitad privada se queda con quien firma; la mitad pública es la que publicas en keyring/<handle>.asc para que los consumidores puedan verificar."
+          ja: "公開者にとって、この区別は実務上重要です。gpg（実行ファイル）は、鍵の生成、成果物への署名、公開鍵側のエクスポートを行うために呼び出すものです。鍵ペア（データとしての資格情報）は操作の対象です。秘密鍵側は署名者の手元に残り、公開鍵側は利用者が検証できるように keyring/<handle>.asc として公開します。"
+          de: "Für Herausgeber ist diese Unterscheidung ganz praktisch relevant: gpg (die ausführbare Datei) ist das, was Sie aufrufen, um Schlüssel zu erzeugen, Artefakte zu signieren und die öffentliche Hälfte zu exportieren. Das Schlüsselpaar (die Zugangsdaten) ist das, womit Sie arbeiten — die private Hälfte bleibt bei der signierenden Person; die öffentliche Hälfte veröffentlichen Sie unter keyring/<handle>.asc, damit Nutzer verifizieren können."
+          ko: "배포자에게 이 구분은 실질적으로 중요합니다. gpg(실행 파일)는 키를 생성하고, 아티팩트에 서명하고, 공개키를 내보낼 때 호출하는 도구입니다. 키 쌍(데이터 자격 증명)은 작업의 대상입니다. 개인키는 서명하는 사람이 계속 보관하고, 공개키는 사용자가 검증할 수 있도록 keyring/<handle>.asc에 게시합니다."
+          pl: "Dla wydawcy to rozróżnienie ma znaczenie praktyczne: gpg (plik wykonywalny) to narzędzie, które wywołujesz, żeby generować klucze, podpisywać artefakty i eksportować część publiczną. Para kluczy (dane uwierzytelniające) to to, na czym operujesz — część prywatna zostaje u osoby podpisującej, a część publiczną publikujesz jako keyring/<handle>.asc, żeby odbiorcy mogli weryfikować podpisy."
+          pt-br: "Para quem publica software, essa distinção importa na prática: gpg (o executável) é o que você invoca para gerar chaves, assinar artefatos e exportar a metade pública. O par de chaves (a credencial em forma de dados) é aquilo sobre o qual você opera — a metade privada fica com quem assina; a metade pública é o que você publica em keyring/<handle>.asc para que os consumidores possam verificar."
+          pt-pt: "Para quem publica, esta distinção tem um peso prático: o gpg (o executável) é o que invocas para gerar chaves, assinar artefactos e exportar a metade pública. O par de chaves (a credencial de dados) é aquilo sobre o qual operas — a metade privada fica com quem assina; a metade pública é a que publicas em keyring/<handle>.asc para que os consumidores possam verificar."
         confidence: 9
         reference:
           - docs/2-how-the-keyring-is-published.en.md
@@ -24,6 +45,13 @@ id: x-gpg-2-publishing-your-own-gpg-keyring
       - id: why-rpm-deb-still-gpg
         question:
           en: Sigstore exists now — why do RPM / DEB still rely on GPG?
+          es: "Sigstore ya existe: ¿por qué RPM / DEB siguen dependiendo de GPG?"
+          ja: "Sigstore がある今、なぜ RPM / DEB は依然として GPG に依存しているのか？"
+          de: "Sigstore gibt es inzwischen — warum setzen RPM / DEB immer noch auf GPG?"
+          ko: "이제 Sigstore가 있는데, 왜 RPM / DEB는 여전히 GPG에 의존합니까?"
+          pl: "Skoro istnieje już Sigstore, dlaczego RPM / DEB nadal opierają się na GPG?"
+          pt-br: "O Sigstore já existe — por que RPM / DEB ainda dependem do GPG?"
+          pt-pt: "O Sigstore já existe — porque é que RPM / DEB continuam a depender do GPG?"
         answer:
           en: |
             The OS-level package managers (`dnf`, `apt`) all
@@ -34,6 +62,13 @@ id: x-gpg-2-publishing-your-own-gpg-keyring
             rpmsign --addsign with the team key → publish
             to the yum/apt repo; consumers' package managers
             verify automatically on install.
+          es: "Los gestores de paquetes a nivel de sistema operativo (`dnf`, `apt`) verifican firmas GPG de forma nativa. Hasta que Sigstore no sea compatible con los gestores de paquetes del sistema operativo, firmar los RPM / DEB que se distribuyen por esos canales requiere GPG. El pipeline: compilar el RPM sin firmar → rpmsign --addsign con la clave del equipo → publicar en el repositorio yum/apt; los gestores de paquetes de los consumidores verifican automáticamente al instalar."
+          ja: "OS レベルのパッケージマネージャー（`dnf`、`apt`）は、いずれも GPG 署名の検証をネイティブにサポートしています。Sigstore が OS のパッケージマネージャーにサポートされるまでは、これらの経路で配布する RPM / DEB の署名には GPG が必要です。パイプラインは次のとおりです。未署名の RPM をビルド → チームの鍵で rpmsign --addsign → yum/apt リポジトリに公開。利用者側ではインストール時にパッケージマネージャーが自動的に検証します。"
+          de: "Die Paketmanager auf OS-Ebene (`dnf`, `apt`) verifizieren GPG-Signaturen alle nativ. Solange Sigstore nicht von den OS-Paketmanagern unterstützt wird, erfordert das Signieren von RPMs / DEBs für die Verteilung über diese Kanäle GPG. Die Pipeline: unsigniertes RPM bauen → rpmsign --addsign mit dem Team-Schlüssel → ins yum/apt-Repo veröffentlichen; die Paketmanager der Nutzer verifizieren bei der Installation automatisch."
+          ko: "OS 수준의 패키지 관리자(`dnf`, `apt`)는 모두 GPG 서명을 네이티브로 검증합니다. Sigstore가 OS 패키지 관리자의 지원을 받기 전까지는, 해당 채널로 배포하는 RPM / DEB에 서명하려면 GPG가 필요합니다. 파이프라인은 서명 없는 RPM 빌드 → 팀 키로 rpmsign --addsign → yum/apt 저장소에 게시 순서이며, 사용자의 패키지 관리자가 설치 시 자동으로 검증합니다."
+          pl: "Systemowe menedżery pakietów (`dnf`, `apt`) natywnie weryfikują podpisy GPG. Dopóki Sigstore nie zyska ich obsługi, podpisywanie pakietów RPM / DEB dystrybuowanych tymi kanałami wymaga GPG. Pipeline: zbuduj niepodpisany pakiet RPM → rpmsign --addsign kluczem zespołu → opublikuj w repozytorium yum/apt; menedżery pakietów u odbiorców weryfikują podpis automatycznie przy instalacji."
+          pt-br: "Os gerenciadores de pacotes no nível do sistema operacional (`dnf`, `apt`) verificam nativamente assinaturas GPG. Até que o Sigstore ganhe suporte nos gerenciadores de pacotes dos sistemas operacionais, assinar RPMs / DEBs para distribuição por esses canais exige GPG. O pipeline: compilar o RPM sem assinatura → rpmsign --addsign com a chave da equipe → publicar no repositório yum/apt; os gerenciadores de pacotes dos consumidores verificam automaticamente na instalação."
+          pt-pt: "Os gestores de pacotes ao nível do sistema operativo (`dnf`, `apt`) verificam todos nativamente assinaturas GPG. Enquanto o Sigstore não for suportado pelos gestores de pacotes do sistema operativo, assinar RPMs / DEBs para distribuição por esses canais exige GPG. O pipeline: compilar o RPM sem assinatura → rpmsign --addsign com a chave da equipa → publicar no repositório yum/apt; os gestores de pacotes dos consumidores verificam automaticamente na instalação."
         confidence: 9
         reference:
           - docs/2-how-the-keyring-is-published.en.md
@@ -41,6 +76,13 @@ id: x-gpg-2-publishing-your-own-gpg-keyring
       - id: never-expire-pro-con
         question:
           en: What are the pros and cons of hardcoding a GPG key to "never expire"?
+          es: "¿Qué ventajas e inconvenientes tiene fijar una clave GPG para que «no caduque nunca»?"
+          ja: "GPG 鍵を「無期限」に固定することの長所と短所は？"
+          de: "Welche Vor- und Nachteile hat es, einen GPG-Schlüssel fest auf „läuft nie ab“ zu setzen?"
+          ko: "GPG 키를 \"만료 없음\"으로 고정하면 어떤 장단점이 있습니까?"
+          pl: "Jakie są zalety i wady ustawienia klucza GPG na sztywno jako „nigdy nie wygasa”?"
+          pt-br: "Quais são os prós e contras de fixar uma chave GPG para \"nunca expirar\"?"
+          pt-pt: "Quais são os prós e os contras de fixar uma chave GPG para «nunca expirar»?"
         answer:
           en: |
             For a publisher, this matters because expiry
@@ -53,6 +95,13 @@ id: x-gpg-2-publishing-your-own-gpg-keyring
             cryptographically, annual rotation operationally"
             pattern (annual isolation key + community master
             key) is one defensible design.
+          es: "Para quien publica software, esto importa porque la caducidad se convierte en un incidente operativo: todos los hosts que tengan instalado tu artefacto fallan en gpg --verify en el momento en que caduca la clave. Las claves de larga duración evitan esa caída por «clave caducada» en hosts de producción desatendidos, pero amplían el radio de impacto si se filtra la clave privada. El patrón «sin caducidad criptográfica, rotación anual operativa» (clave anual de aislamiento + clave maestra de la comunidad) es un diseño defendible."
+          ja: "公開者にとってこれが重要なのは、有効期限切れが運用上の一大事になるからです。鍵の期限が切れた瞬間、成果物がインストールされているすべてのホストで gpg --verify が失敗します。長期鍵なら、無人の本番ホストで「鍵の期限切れ」による障害が起きるのを避けられますが、秘密鍵が漏洩した場合の影響範囲は広くなります。「暗号上は無期限、運用上は年次ローテーション」というパターン（年次の隔離鍵 + コミュニティのマスター鍵）は、理にかなった設計の一つです。"
+          de: "Für Herausgeber ist das wichtig, weil der Ablauf zu einem operativen Ereignis wird: Auf jedem Host, auf dem Ihr Artefakt installiert ist, schlägt gpg --verify in dem Moment fehl, in dem der Schlüssel abläuft. Langzeitschlüssel vermeiden diesen „key expired“-Ausfall auf unbeaufsichtigten Produktionshosts, vergrößern aber den Wirkungsradius, falls der private Schlüssel abfließt. Das Muster „kryptografisch ohne Ablauf, operativ jährliche Rotation“ (jährlicher Isolationsschlüssel + Community-Masterschlüssel) ist ein vertretbares Design."
+          ko: "배포자에게 이 문제가 중요한 이유는 만료가 운영상의 사건이 되기 때문입니다. 키가 만료되는 순간, 아티팩트가 설치된 모든 호스트에서 gpg --verify가 실패합니다. 장기 키는 무인 운영 환경 호스트에서 이러한 \"키 만료\" 장애를 피할 수 있지만, 개인키가 유출되면 피해 범위가 더 넓어집니다. \"암호학적으로는 만료 없음, 운영상으로는 연간 교체\" 패턴(연간 격리 키 + 커뮤니티 마스터 키)은 충분히 타당한 설계 중 하나입니다."
+          pl: "Dla wydawcy ma to znaczenie, ponieważ wygaśnięcie staje się zdarzeniem operacyjnym: na każdym hoście z zainstalowanym Twoim artefaktem gpg --verify zacznie kończyć się błędem w chwili, gdy klucz wygaśnie. Klucze długoterminowe pozwalają uniknąć takiej awarii „key expired” na produkcyjnych hostach działających bez nadzoru, ale w razie wycieku klucza prywatnego zwiększają zasięg szkód. Wzorzec „kryptograficznie bez daty wygaśnięcia, operacyjnie z coroczną rotacją” (roczny klucz izolujący + społecznościowy klucz główny) to jeden z rozsądnych projektów."
+          pt-br: "Para quem publica software, isso importa porque a expiração vira um evento operacional: todo host com o seu artefato instalado falha no gpg --verify no momento em que a chave expira. Chaves de longo prazo evitam essa interrupção por \"chave expirada\" em hosts de produção sem supervisão, mas expõem um raio de impacto maior se a chave privada vazar. O padrão \"sem expiração criptograficamente, rotação anual operacionalmente\" (chave de isolamento anual + chave mestra da comunidade) é um design defensável."
+          pt-pt: "Para quem publica, isto é importante porque a expiração passa a ser um acontecimento operacional: todos os anfitriões com o teu artefacto instalado falham o gpg --verify no momento em que a chave expira. As chaves de longo prazo evitam essa interrupção por «chave expirada» em anfitriões de produção sem supervisão, mas expõem um raio de impacto maior caso a chave privada seja divulgada. O padrão «sem expiração criptográfica, rotação anual operacional» (chave anual de isolamento + chave mestra da comunidade) é um desenho defensável."
         confidence: 9
         reference:
           - docs/3-annual-key-strategy-explained.en.md

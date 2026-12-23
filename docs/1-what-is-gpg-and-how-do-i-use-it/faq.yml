@@ -3,10 +3,24 @@ id: x-gpg-1-what-is-gpg-and-how-do-i-use-it
 <data>:
   - name:
       en: software-distribution-and-code-signing
+      es: "distribución de software y firma de código"
+      ja: "ソフトウェア配布とコード署名"
+      de: "Softwareverteilung und Code-Signing"
+      ko: "소프트웨어 배포와 코드 서명"
+      pl: "dystrybucja oprogramowania i podpisywanie kodu"
+      pt-br: "distribuição de software e assinatura de código"
+      pt-pt: "distribuição de software e assinatura de código"
     qa:
       - id: what-is-gpg-vs-key
         question:
           en: GPG software vs. GPG Key — what's the technical relationship?
+          es: "Software GPG y clave GPG: ¿qué relación técnica hay entre ambos?"
+          ja: "GPG ソフトウェアと GPG Key は、技術的にどのような関係ですか？"
+          de: "GPG-Software vs. GPG Key — wie hängen sie technisch zusammen?"
+          ko: "GPG 소프트웨어와 GPG Key는 기술적으로 어떤 관계입니까?"
+          pl: "Program GPG a klucz GPG — jaka jest między nimi techniczna zależność?"
+          pt-br: "Software GPG vs. chave GPG — qual é a relação técnica?"
+          pt-pt: "Software GPG vs. chave GPG — qual é a relação técnica?"
         answer:
           en: |
             GPG is the program; the keypair is the data credential.
@@ -17,6 +31,13 @@ id: x-gpg-1-what-is-gpg-and-how-do-i-use-it
             without keys has nothing to operate on, and keys
             without GPG have nothing that can perform the
             operations.
+          es: "GPG es el programa; el par de claves es la credencial de datos. GPG realiza las operaciones criptográficas (cifrar, descifrar, firmar, verificar); el par de claves contiene el material criptográfico con el que opera el programa. En la práctica son inseparables: GPG sin claves no tiene nada con lo que operar, y las claves sin GPG no tienen nada que pueda ejecutar las operaciones."
+          ja: "GPG はプログラムで、鍵ペアは認証情報となるデータです。GPG は暗号操作（暗号化、復号、署名、検証）を実行し、鍵ペアはプログラムが操作に使う暗号学的な素材を保持します。実際には両者は切り離せません。鍵のない GPG には操作する対象がなく、GPG のない鍵には操作を実行する手段がありません。"
+          de: "GPG ist das Programm, das Schlüsselpaar ist das Daten-Credential. GPG führt die kryptografischen Operationen aus (Verschlüsseln, Entschlüsseln, Signieren, Prüfen); das Schlüsselpaar enthält das kryptografische Material, mit dem das Programm arbeitet. In der Praxis sind beide untrennbar – GPG ohne Schlüssel hat nichts, womit es arbeiten könnte, und Schlüssel ohne GPG haben nichts, was die Operationen ausführen könnte."
+          ko: "GPG는 프로그램이고, keypair는 데이터 자격 증명입니다. GPG는 암호 연산(암호화, 복호화, 서명, 검증)을 수행하고, keypair에는 프로그램이 연산에 사용하는 암호 자료가 담겨 있습니다. 실제로 둘은 분리할 수 없습니다. 키가 없는 GPG는 연산할 대상이 없고, GPG가 없는 키는 연산을 수행할 주체가 없습니다."
+          pl: "GPG to program, a para kluczy to dane uwierzytelniające. GPG wykonuje operacje kryptograficzne (szyfruje, deszyfruje, podpisuje, weryfikuje), a para kluczy zawiera materiał kryptograficzny, na którym program operuje. W praktyce są nierozłączne — GPG bez kluczy nie ma na czym operować, a klucze bez GPG nie mają niczego, co mogłoby wykonać te operacje."
+          pt-br: "O GPG é o programa; o par de chaves é a credencial de dados. O GPG executa as operações criptográficas (cifrar, decifrar, assinar, verificar); o par de chaves contém o material criptográfico sobre o qual o programa opera. Na prática, os dois são inseparáveis — GPG sem chaves não tem sobre o que operar, e chaves sem GPG não têm quem execute as operações."
+          pt-pt: "O GPG é o programa; o par de chaves é a credencial de dados. O GPG executa as operações criptográficas (encriptar, desencriptar, assinar, verificar); o par de chaves contém o material criptográfico sobre o qual o programa opera. Na prática, os dois são inseparáveis — o GPG sem chaves não tem sobre o que operar, e as chaves sem o GPG não têm nada que execute as operações."
         confidence: 9
         reference:
           - docs/1-what-is-gpg-and-how-do-i-use-it.en.md
@@ -24,6 +45,13 @@ id: x-gpg-1-what-is-gpg-and-how-do-i-use-it
       - id: why-not-unsigned
         question:
           en: Why don't publishers usually distribute unsigned raw packages?
+          es: "¿Por qué los publicadores no suelen distribuir paquetes sin firmar?"
+          ja: "発行元が通常、署名のない生のパッケージを配布しないのはなぜですか？"
+          de: "Warum verteilen Publisher normalerweise keine unsignierten Rohpakete?"
+          ko: "배포자는 왜 보통 서명 없는 raw 패키지를 배포하지 않습니까?"
+          pl: "Dlaczego wydawcy zwykle nie dystrybuują niepodpisanych pakietów?"
+          pt-br: "Por que os publicadores normalmente não distribuem pacotes sem assinatura?"
+          pt-pt: "Porque é que, normalmente, os publicadores não distribuem pacotes em bruto sem assinatura?"
         answer:
           en: |
             Because `dnf` / `apt` / `zypper` / `pacman` refuse to
@@ -33,6 +61,13 @@ id: x-gpg-1-what-is-gpg-and-how-do-i-use-it
             trivial). As an end user, the absence of a signature
             on a package you want to install is your first
             warning that something is wrong.
+          es: "Porque `dnf` / `apt` / `zypper` / `pacman` se niegan por defecto a instalar paquetes sin firmar, y la distribución sin firma no tiene protección criptográfica contra manipulaciones durante el tránsito (los ataques MITM y el envenenamiento de paquetes se vuelven triviales). Para ti, como usuario final, que un paquete que quieres instalar no esté firmado es la primera señal de que algo va mal."
+          ja: "`dnf` / `apt` / `zypper` / `pacman` が既定で署名のないパッケージのインストールを拒否するうえ、署名なしの配布では伝送中の暗号学的な改ざん防止が効かないためです（MITM やパッケージポイズニングが容易になります）。エンドユーザーにとって、インストールしようとするパッケージに署名がないことは、何かがおかしいと気づく最初の警告です。"
+          de: "Weil `dnf` / `apt` / `zypper` / `pacman` standardmäßig die Installation unsignierter Pakete verweigern und die unsignierte Verteilung während der Übertragung keinen kryptografischen Manipulationsschutz bietet (MITM und Package Poisoning werden trivial). Für Sie als Endnutzer ist eine fehlende Signatur bei einem Paket, das Sie installieren möchten, das erste Warnzeichen, dass etwas nicht stimmt."
+          ko: "`dnf` / `apt` / `zypper` / `pacman`은 기본적으로 서명 없는 패키지의 설치를 거부하고, 서명 없는 배포는 전송 중에 암호학적 변조 방지 수단이 없기 때문입니다(MITM과 패키지 포이즈닝이 아주 쉬워집니다). 최종 사용자 입장에서는 설치하려는 패키지에 서명이 없다는 것이 무언가 잘못되었다는 첫 번째 경고입니다."
+          pl: "Ponieważ `dnf` / `apt` / `zypper` / `pacman` domyślnie odmawiają instalacji niepodpisanych pakietów, a dystrybucja bez podpisu nie daje kryptograficznej ochrony przed manipulacją podczas przesyłania (MITM i zatruwanie pakietów stają się banalnie proste). Jeśli pakiet, który chcesz zainstalować, nie ma podpisu, to dla Ciebie jako użytkownika końcowego pierwszy sygnał ostrzegawczy, że coś jest nie tak."
+          pt-br: "Porque `dnf` / `apt` / `zypper` / `pacman` se recusam, por padrão, a instalar pacotes sem assinatura, e a distribuição sem assinatura não tem proteção criptográfica contra adulteração em trânsito (MITM e envenenamento de pacotes se tornam triviais). Para você, como usuário final, a falta de assinatura em um pacote que quer instalar é o primeiro aviso de que há algo errado."
+          pt-pt: "Porque o `dnf` / `apt` / `zypper` / `pacman` recusam, por predefinição, instalar pacotes sem assinatura, e a distribuição sem assinatura não tem proteção criptográfica contra adulteração durante o trânsito (os ataques MITM e o envenenamento de pacotes tornam-se triviais). Enquanto utilizador final, a falta de assinatura num pacote que quer instalar é o primeiro aviso de que algo está errado."
         confidence: 9
         reference:
           - docs/1-what-is-gpg-and-how-do-i-use-it.en.md
@@ -40,6 +75,13 @@ id: x-gpg-1-what-is-gpg-and-how-do-i-use-it
       - id: why-rpm-deb-still-gpg
         question:
           en: Sigstore exists now — why do RPM / DEB still rely on GPG?
+          es: "Ya existe Sigstore: ¿por qué RPM / DEB siguen dependiendo de GPG?"
+          ja: "Sigstore がある今、RPM / DEB はなぜまだ GPG に依存しているのですか？"
+          de: "Sigstore gibt es inzwischen – warum setzen RPM / DEB noch auf GPG?"
+          ko: "이제 Sigstore가 있는데, RPM / DEB는 왜 여전히 GPG에 의존합니까?"
+          pl: "Skoro jest już Sigstore, dlaczego RPM / DEB nadal polegają na GPG?"
+          pt-br: "O Sigstore já existe — por que RPM / DEB ainda dependem do GPG?"
+          pt-pt: "Agora que existe o Sigstore, porque é que o RPM / DEB ainda dependem do GPG?"
         answer:
           en: |
             Because the OS-level package managers (`dnf`, `apt`,
@@ -49,6 +91,13 @@ id: x-gpg-1-what-is-gpg-and-how-do-i-use-it
             support as of 2026. So as an end user installing
             packages on a typical Linux distribution, GPG is the
             verification channel you'll encounter.
+          es: "Porque todos los gestores de paquetes a nivel de sistema operativo (`dnf`, `apt`, `zypper`, `pacman`) verifican firmas GPG de forma nativa: así están construidos desde los años noventa. En 2026, la compatibilidad de Sigstore con los gestores de paquetes del sistema operativo sigue siendo limitada. Así que, cuando instales paquetes como usuario final en una distribución Linux típica, GPG es el canal de verificación que te vas a encontrar."
+          ja: "OS レベルのパッケージマネージャー（`dnf`、`apt`、`zypper`、`pacman`）は、いずれも GPG 署名の検証をネイティブに行うためです。1990 年代からそのように作られてきました。2026 年時点で、OS のパッケージマネージャーによる Sigstore のサポートは限定的です。そのため、一般的な Linux ディストリビューションでパッケージをインストールするエンドユーザーが目にする検証経路は GPG です。"
+          de: "Weil die Paketmanager auf Betriebssystemebene (`dnf`, `apt`, `zypper`, `pacman`) GPG-Signaturen alle nativ prüfen – so sind sie seit den 1990er-Jahren aufgebaut. Die Unterstützung für Sigstore in den Paketmanagern der Betriebssysteme ist Stand 2026 begrenzt. Wenn Sie als Endnutzer Pakete auf einer typischen Linux-Distribution installieren, ist GPG also der Prüfkanal, dem Sie begegnen werden."
+          ko: "OS 수준의 패키지 관리자(`dnf`, `apt`, `zypper`, `pacman`)가 모두 GPG 서명을 네이티브로 검증하기 때문입니다. 1990년대부터 그렇게 만들어져 왔습니다. 2026년 기준으로 Sigstore에 대한 OS 패키지 관리자의 지원은 제한적입니다. 따라서 일반적인 Linux 배포판에서 패키지를 설치하는 최종 사용자가 접하게 될 검증 채널은 GPG입니다."
+          pl: "Ponieważ menedżery pakietów na poziomie systemu operacyjnego (`dnf`, `apt`, `zypper`, `pacman`) natywnie weryfikują podpisy GPG — tak są zbudowane od lat 90. W 2026 roku obsługa Sigstore w systemowych menedżerach pakietów jest ograniczona. Instalując więc pakiety w typowej dystrybucji Linuksa jako użytkownik końcowy, spotkasz się z GPG jako kanałem weryfikacji."
+          pt-br: "Porque os gerenciadores de pacotes no nível do sistema operacional (`dnf`, `apt`, `zypper`, `pacman`) verificam assinaturas GPG nativamente — é assim que eles são construídos desde os anos 1990. Em 2026, o suporte ao Sigstore nos gerenciadores de pacotes de sistema operacional é limitado. Portanto, como usuário final instalando pacotes em uma distribuição Linux típica, o GPG é o canal de verificação que você vai encontrar."
+          pt-pt: "Porque os gestores de pacotes ao nível do sistema operativo (`dnf`, `apt`, `zypper`, `pacman`) verificam todos nativamente assinaturas GPG — foi assim que foram construídos desde a década de 1990. Em 2026, o suporte do Sigstore nos gestores de pacotes dos sistemas operativos é limitado. Por isso, enquanto utilizador final que instala pacotes numa distribuição Linux típica, o GPG é o canal de verificação que vais encontrar."
         confidence: 9
         reference:
           - docs/5-sigstore-cosign-and-double-signing.en.md

@@ -3,10 +3,24 @@ id: x-gpg-8-sigstore-cosign-and-double-signing
 <data>:
   - name:
       en: software-distribution-and-code-signing
+      es: "distribución de software y firma de código"
+      ja: "ソフトウェア配布とコード署名"
+      de: "Softwareverteilung und Code-Signierung"
+      ko: "소프트웨어 배포 및 코드 서명"
+      pl: "dystrybucja oprogramowania i podpisywanie kodu"
+      pt-br: "distribuição de software e assinatura de código"
+      pt-pt: "distribuição de software e assinatura de código"
     qa:
       - id: why-rpm-deb-still-gpg
         question:
           en: Sigstore exists now — why do RPM / DEB still rely on GPG?
+          es: "Ya existe Sigstore: ¿por qué RPM / DEB siguen dependiendo de GPG?"
+          ja: "Sigstore がある今、なぜ RPM / DEB はまだ GPG に頼っているのですか？"
+          de: "Sigstore gibt es doch jetzt – warum setzen RPM / DEB immer noch auf GPG?"
+          ko: "이제 Sigstore가 있는데, RPM / DEB는 왜 아직도 GPG에 의존합니까?"
+          pl: "Sigstore już istnieje — dlaczego więc RPM / DEB nadal polegają na GPG?"
+          pt-br: "O Sigstore já existe — por que RPM / DEB ainda dependem do GPG?"
+          pt-pt: "O Sigstore já existe — porque é que o RPM / DEB continuam a depender do GPG?"
         answer:
           en: |
             Two reasons. Historical compatibility: RPM, dnf,
@@ -20,6 +34,13 @@ id: x-gpg-8-sigstore-cosign-and-double-signing
             ecosystem has many signers without such anchors.
             As of 2026 the OS-level package managers don't
             natively verify Cosign signatures.
+          es: "Por dos razones. Compatibilidad histórica: RPM, dnf, apt y pacman se diseñaron desde el primer día con una integración profunda de OpenPGP y siguen dependiendo al 100% de claves GPG para firmar paquetes. Razones filosóficas: Sigstore requiere un anclaje institucional (normalmente una organización de GitHub), mientras que GPG sirve para cualquier firmante, incluidos los colaboradores anónimos de OSS, y el ecosistema de paquetes a nivel de sistema operativo tiene muchos firmantes sin ese anclaje. A fecha de 2026, los gestores de paquetes del sistema operativo no verifican firmas de Cosign de forma nativa."
+          ja: "理由は 2 つあります。1 つは歴史的な互換性です。RPM、dnf、apt、pacman はいずれも当初から OpenPGP と深く統合する形で設計されており、パッケージ署名は今も 100% GPG 鍵に依存しています。もう 1 つは思想の違いです。Sigstore には組織的な信頼の拠り所（通常は GitHub の org）が必要ですが、GPG は匿名の OSS コントリビューターを含め、どんな署名者でも使えます。そして OS レベルのパッケージエコシステムには、そうした拠り所を持たない署名者が数多くいます。2026 年時点で、OS レベルのパッケージマネージャーは Cosign 署名をネイティブには検証しません。"
+          de: "Aus zwei Gründen. Historische Kompatibilität: RPM, dnf, apt und pacman wurden von Anfang an mit tiefer OpenPGP-Integration entworfen und sind bei der Paketsignierung nach wie vor zu 100 % auf GPG-Schlüssel angewiesen. Philosophie: Sigstore benötigt einen institutionellen Anker (typischerweise eine GitHub-Organisation), während GPG für jeden Unterzeichner funktioniert, auch für anonyme OSS-Mitwirkende – und im Paketökosystem auf Betriebssystemebene gibt es viele Unterzeichner ohne solche Anker. Stand 2026 verifizieren die Paketmanager auf Betriebssystemebene Cosign-Signaturen nicht nativ."
+          ko: "이유는 두 가지입니다. 첫째는 역사적 호환성입니다. RPM, dnf, apt, pacman은 모두 처음부터 OpenPGP와 깊이 통합되도록 설계되었고, 패키지 서명은 지금도 100% GPG 키에 의존합니다. 둘째는 철학의 차이입니다. Sigstore에는 제도적 신뢰 기반(대개 GitHub 조직)이 필요하지만, GPG는 익명 OSS 기여자를 포함해 어떤 서명자라도 사용할 수 있습니다. 그리고 OS 수준 패키지 생태계에는 그런 기반이 없는 서명자가 많습니다. 2026년 현재 OS 수준 패키지 관리자는 Cosign 서명을 네이티브로 검증하지 않습니다."
+          pl: "Z dwóch powodów. Kompatybilność wsteczna: RPM, dnf, apt i pacman od pierwszego dnia projektowano z głęboką integracją z OpenPGP i do dziś przy podpisywaniu pakietów są w 100% zależne od kluczy GPG. Kwestia filozofii: Sigstore wymaga instytucjonalnej kotwicy (zwykle organizacji na GitHubie), podczas gdy GPG działa dla każdego, kto chce podpisywać, także dla anonimowych współtwórców OSS — a w ekosystemie pakietów systemowych wielu podpisujących takiej kotwicy nie ma. W 2026 roku menedżery pakietów na poziomie systemu operacyjnego nadal nie weryfikują natywnie podpisów Cosign."
+          pt-br: "Por dois motivos. Compatibilidade histórica: RPM, dnf, apt e pacman foram todos projetados desde o primeiro dia com integração profunda com o OpenPGP e continuam 100% dependentes de chaves GPG para a assinatura de pacotes. Filosófico: o Sigstore exige uma âncora institucional (normalmente uma organização no GitHub), enquanto o GPG funciona para qualquer signatário, inclusive colaboradores OSS anônimos — e o ecossistema de pacotes no nível do sistema operacional tem muitos signatários sem essas âncoras. Em 2026, os gerenciadores de pacotes do sistema operacional ainda não verificam nativamente assinaturas Cosign."
+          pt-pt: "Por duas razões. Compatibilidade histórica: o RPM, o dnf, o apt e o pacman foram todos concebidos desde o primeiro dia com uma integração profunda do OpenPGP e continuam a depender a 100% de chaves GPG para a assinatura de pacotes. Filosófica: o Sigstore exige uma âncora institucional (normalmente uma organização no GitHub), enquanto o GPG funciona para qualquer signatário, incluindo contribuidores anónimos de OSS — e o ecossistema de pacotes ao nível do sistema operativo tem muitos signatários sem essas âncoras. Em 2026, os gestores de pacotes ao nível do sistema operativo não verificam nativamente assinaturas Cosign."
         confidence: 9
         reference:
           - docs/8-sigstore-cosign-and-double-signing.en.md
@@ -27,6 +48,13 @@ id: x-gpg-8-sigstore-cosign-and-double-signing
       - id: what-is-gpg-vs-key
         question:
           en: GPG software vs. GPG Key — what's the technical relationship?
+          es: "Software GPG frente a clave GPG: ¿cuál es la relación técnica?"
+          ja: "GPG というソフトウェアと GPG 鍵は、技術的にどういう関係ですか？"
+          de: "GPG-Software vs. GPG-Schlüssel – wie hängen die beiden technisch zusammen?"
+          ko: "GPG 소프트웨어와 GPG Key는 기술적으로 어떤 관계입니까?"
+          pl: "Oprogramowanie GPG a klucz GPG — jaka jest między nimi techniczna zależność?"
+          pt-br: "Software GPG vs. chave GPG — qual é a relação técnica?"
+          pt-pt: "Software GPG vs. chave GPG — qual é a relação técnica?"
         answer:
           en: |
             Same as Cosign's relationship to Sigstore. Cosign
@@ -41,6 +69,13 @@ id: x-gpg-8-sigstore-cosign-and-double-signing
             paradigms differ in whether the "key credential"
             lives with the signer (GPG) or with the
             institutional identity provider (Sigstore).
+          es: "La misma que la de Cosign con Sigstore. Cosign es el programa CLI de cara al usuario que realiza las operaciones criptográficas; Sigstore (Fulcio + Rekor) es la infraestructura de credenciales de datos / servicios sobre la que opera. Un equipo que firma con Cosign no conserva un par de claves a largo plazo como lo hace un equipo que firma con GPG: cada evento de firma genera un par de claves efímero nuevo, vinculado a un certificado de Fulcio de corta duración. Los dos paradigmas difieren en si la «credencial de clave» reside en el firmante (GPG) o en el proveedor de identidad institucional (Sigstore)."
+          ja: "Cosign と Sigstore の関係と同じです。Cosign は暗号操作を実行するユーザー向けの CLI プログラムで、Sigstore（Fulcio + Rekor）は、その操作対象となるデータ上の資格情報 / サービス基盤です。Cosign で署名するチームは、GPG で署名するチームのように長期の鍵ペアを保持しません。署名のたびに一時的な鍵ペアが新たに生成され、短命な Fulcio 証明書に紐付けられます。2 つの方式の違いは、「鍵という資格情報」が署名者の手元にある（GPG）のか、組織の ID プロバイダー側にある（Sigstore）のかという点です。"
+          de: "Genauso wie Cosign und Sigstore. Cosign ist das CLI-Programm für die Anwender, das die kryptografischen Operationen ausführt; Sigstore (Fulcio + Rekor) ist die Infrastruktur für Credential-Daten und Dienste, auf der es arbeitet. Ein Team, das mit Cosign signiert, besitzt kein langlebiges Schlüsselpaar, wie es ein Team hat, das mit GPG signiert – jeder Signiervorgang erzeugt ein neues ephemeres Schlüsselpaar, das an ein kurzlebiges Fulcio-Zertifikat gebunden ist. Die beiden Paradigmen unterscheiden sich darin, ob das „Schlüssel-Credential“ beim Unterzeichner liegt (GPG) oder beim institutionellen Identity Provider (Sigstore)."
+          ko: "Cosign과 Sigstore의 관계와 같습니다. Cosign은 암호 연산을 수행하는 사용자용 CLI 프로그램이고, Sigstore(Fulcio + Rekor)는 그 연산의 바탕이 되는 데이터 자격 증명 / 서비스 인프라입니다. Cosign으로 서명하는 팀은 GPG로 서명하는 팀처럼 장기 키 쌍을 보유하지 않습니다. 서명할 때마다 단기 Fulcio 인증서에 바인딩된 임시 키 쌍이 새로 생성됩니다. 두 패러다임의 차이는 \"키 자격 증명\"이 서명자에게 있느냐(GPG), 제도적 ID 제공자에게 있느냐(Sigstore)에 있습니다."
+          pl: "Taka sama jak między Cosign a Sigstore. Cosign to program CLI, z którego korzysta użytkownik i który wykonuje operacje kryptograficzne; Sigstore (Fulcio + Rekor) to infrastruktura poświadczeń i usług, na której ten program operuje. Zespół podpisujący za pomocą Cosign nie przechowuje długoterminowej pary kluczy, tak jak zespół podpisujący za pomocą GPG — przy każdym podpisywaniu powstaje nowa, efemeryczna para kluczy powiązana z krótkotrwałym certyfikatem Fulcio. Oba paradygmaty różnią się tym, czy „poświadczenie w postaci klucza” jest po stronie podpisującego (GPG), czy po stronie instytucjonalnego dostawcy tożsamości (Sigstore)."
+          pt-br: "A mesma que há entre o Cosign e o Sigstore. O Cosign é o programa de CLI voltado ao usuário que executa as operações criptográficas; o Sigstore (Fulcio + Rekor) é a infraestrutura de credenciais de dados / serviços sobre a qual ele opera. Uma equipe que assina com o Cosign não mantém um par de chaves de longo prazo como faz uma equipe que assina com o GPG — cada evento de assinatura gera um novo par de chaves efêmero, vinculado a um certificado Fulcio de curta duração. Os dois paradigmas diferem em onde fica a \"credencial de chave\": com o signatário (GPG) ou com o provedor de identidade institucional (Sigstore)."
+          pt-pt: "A mesma que existe entre o Cosign e o Sigstore. O Cosign é o programa CLI com que o utilizador interage e que executa as operações criptográficas; o Sigstore (Fulcio + Rekor) é a infraestrutura de credenciais de dados / serviços sobre a qual aquele opera. Uma equipa que assina com o Cosign não detém um par de chaves de longo prazo, ao contrário de uma equipa que assina com GPG — cada ato de assinatura gera um novo par de chaves efémero, associado a um certificado Fulcio de curta duração. Os dois paradigmas diferem em onde reside a «credencial de chave»: com o signatário (GPG) ou com o fornecedor de identidade institucional (Sigstore)."
         confidence: 9
         reference:
           - docs/8-sigstore-cosign-and-double-signing.en.md
