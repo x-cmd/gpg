@@ -3,10 +3,24 @@ id: x-gpg-4-annual-key-strategy-explained
 <data>:
   - name:
       en: software-distribution-and-code-signing
+      es: "distribución de software y firma de código"
+      ja: "ソフトウェア配布とコード署名"
+      de: "Softwaredistribution und Code-Signing"
+      ko: "소프트웨어 배포 및 코드 서명"
+      pl: "dystrybucja oprogramowania i podpisywanie kodu"
+      pt-br: "distribuição de software e assinatura de código"
+      pt-pt: "distribuição de software e assinatura de código"
     qa:
       - id: never-expire-pro-con
         question:
           en: What are the pros and cons of hardcoding a GPG key to "never expire"?
+          es: "¿Qué ventajas e inconvenientes tiene fijar una clave GPG para que «no caduque nunca»?"
+          ja: "GPG 鍵を「無期限」に固定することの長所と短所は？"
+          de: "Welche Vor- und Nachteile hat es, einen GPG-Schlüssel fest auf „läuft nie ab“ zu setzen?"
+          ko: "GPG 키를 \"만료 없음\"으로 고정하면 어떤 장단점이 있습니까?"
+          pl: "Jakie są zalety i wady ustawienia klucza GPG na sztywno jako „nigdy nie wygasa”?"
+          pt-br: "Quais são os prós e contras de fixar uma chave GPG para \"nunca expirar\"?"
+          pt-pt: "Quais são os prós e os contras de fixar uma chave GPG para «nunca expirar»?"
         answer:
           en: |
             Trade-off between business continuity and blast radius.
@@ -19,6 +33,13 @@ id: x-gpg-4-annual-key-strategy-explained
             the fact. This is exactly the trade-off the "no expiry
             cryptographically, annual rotation operationally" pattern
             attempts to split.
+          es: "Es un equilibrio entre continuidad del negocio y radio de impacto. No poner caducidad significa que los artefactos históricos siguen verificándose para siempre y que la CI/CD nunca necesita rotar claves: cero mantenimiento y ninguna caída por «clave caducada» en hosts desatendidos. El coste es que, si se compromete la clave privada, los atacantes obtienen capacidad de falsificación indefinida, y la recuperación depende de un certificado de revocación que es notoriamente difícil de distribuir a posteriori. Este es justo el equilibrio que intenta repartir el patrón «sin caducidad criptográfica, rotación anual operativa»."
+          ja: "事業継続性と影響範囲のトレードオフです。無期限にすれば、過去の成果物はいつまでも検証に通り、CI/CD で鍵をローテーションする必要もありません。保守の手間はゼロで、無人ホストで「鍵の期限切れ」による障害も起きません。代償は、秘密鍵が漏洩すると攻撃者が無期限に偽造できる力を手にすることです。しかも復旧は失効証明書頼みですが、これは後から配布するのが難しいことで悪名高いものです。「暗号上は無期限、運用上は年次ローテーション」というパターンが両立を図ろうとしているのは、まさにこのトレードオフです。"
+          de: "Ein Zielkonflikt zwischen Geschäftskontinuität und Wirkungsradius. Ohne Ablauf lassen sich historische Artefakte für immer verifizieren, und CI/CD muss nie Schlüssel rotieren — kein Wartungsaufwand, keine „key expired“-Ausfälle auf unbeaufsichtigten Hosts. Der Preis: Eine Kompromittierung des privaten Schlüssels verschafft Angreifern unbegrenzt lange die Möglichkeit zu fälschen, und die Wiederherstellung hängt an einem Widerrufszertifikat, das sich im Nachhinein bekanntermaßen schwer verteilen lässt. Genau diesen Zielkonflikt versucht das Muster „kryptografisch ohne Ablauf, operativ jährliche Rotation“ aufzulösen."
+          ko: "비즈니스 연속성과 피해 범위 사이의 트레이드오프입니다. 만료가 없으면 과거 아티팩트가 영구히 검증되고 CI/CD에서 키를 교체할 필요가 전혀 없습니다. 유지보수가 필요 없고, 무인 호스트에서 \"키 만료\" 장애도 발생하지 않습니다. 대신 개인키가 침해되면 공격자가 무기한 위조할 수 있는 능력을 얻으며, 복구는 사후에 배포하기가 어렵기로 악명 높은 폐기 인증서에 의존합니다. \"암호학적으로는 만료 없음, 운영상으로는 연간 교체\" 패턴이 나누어 해결하려는 것이 바로 이 트레이드오프입니다."
+          pl: "To kompromis między ciągłością działania a zasięgiem szkód. Brak daty wygaśnięcia oznacza, że historyczne artefakty będą przechodzić weryfikację już zawsze, a CI/CD nigdy nie będzie wymagać rotacji kluczy — zero utrzymania i żadnych awarii „key expired” na hostach działających bez nadzoru. Ceną jest to, że przejęcie klucza prywatnego daje atakującym bezterminową możliwość fałszowania podpisów, a ratunek zależy od certyfikatu unieważnienia, który po fakcie notorycznie trudno rozpowszechnić. Właśnie ten kompromis próbuje rozdzielić wzorzec „kryptograficznie bez daty wygaśnięcia, operacyjnie z coroczną rotacją”."
+          pt-br: "É um trade-off entre continuidade do negócio e raio de impacto. Sem expiração, os artefatos históricos continuam sendo verificados para sempre e o CI/CD nunca precisa rotacionar chaves — manutenção zero, sem interrupções por \"chave expirada\" em hosts sem supervisão. O custo é que o comprometimento da chave privada dá aos atacantes poder de falsificação por tempo indefinido, e a recuperação depende de um certificado de revogação notoriamente difícil de distribuir depois do fato. É exatamente esse trade-off que o padrão \"sem expiração criptograficamente, rotação anual operacionalmente\" tenta separar."
+          pt-pt: "É um compromisso entre continuidade do negócio e raio de impacto. Sem expiração, os artefactos históricos continuam a ser verificados para sempre e o CI/CD nunca precisa de fazer rotação de chaves — manutenção zero, sem interrupções por «chave expirada» em anfitriões sem supervisão. O custo é que o comprometimento da chave privada dá aos atacantes um poder de falsificação por tempo indefinido, e a recuperação depende de um certificado de revogação que é notoriamente difícil de distribuir depois do sucedido. É exatamente este o compromisso que o padrão «sem expiração criptográfica, rotação anual operacional» tenta repartir."
         confidence: 9
         reference:
           - docs/4-annual-key-strategy-explained.en.md
@@ -26,6 +47,13 @@ id: x-gpg-4-annual-key-strategy-explained
       - id: why-398-days
         question:
           en: Why have many historical certificates and keys had lifetimes of "398 days" or "397 days"?
+          es: "¿Por qué muchos certificados y claves históricos han tenido una vigencia de «398 días» o «397 días»?"
+          ja: "なぜ過去の多くの証明書や鍵の有効期間は「398 日」や「397 日」だったのか？"
+          de: "Warum hatten viele historische Zertifikate und Schlüssel Laufzeiten von „398 Tagen“ oder „397 Tagen“?"
+          ko: "과거의 많은 인증서와 키의 유효 기간이 \"398일\" 또는 \"397일\"이었던 이유는 무엇입니까?"
+          pl: "Dlaczego wiele historycznych certyfikatów i kluczy miało okres ważności „398 dni” lub „397 dni”?"
+          pt-br: "Por que muitos certificados e chaves do passado tinham validade de \"398 dias\" ou \"397 dias\"?"
+          pt-pt: "Porque é que tantos certificados e chaves do passado tiveram durações de «398 dias» ou «397 dias»?"
         answer:
           en: |
             Tied to publicly-trusted Web certificates (SSL/TLS) — 398
@@ -36,6 +64,13 @@ id: x-gpg-4-annual-key-strategy-explained
             hours of timezone drift on global scanners. These numbers
             don't apply to code signing — the CA/B Forum rules cover
             Web PKI, not package signing.
+          es: "Tiene que ver con los certificados web de confianza pública (SSL/TLS): desde 2020, 398 días es el máximo que impone el CA/Browser Forum para los certificados web de un año (365 de base + 33 días de margen por el cambio de año y las distintas zonas horarias); 397 días es el repliegue defensivo de la práctica de ingeniería para absorber unas horas de desfase horario en los escáneres globales. Estas cifras no se aplican a la firma de código: las reglas del CA/B Forum cubren la PKI web, no la firma de paquetes."
+          ja: "これは公的に信頼される Web 証明書（SSL/TLS）に由来します。398 日は、CA/Browser Forum が 2020 年以降、1 年物の Web 証明書に義務付けた上限です（基本の 365 日 + 年またぎや複数タイムゾーンに備える 33 日の余裕）。397 日は、世界各地のスキャナーで生じる数時間のタイムゾーンのずれを吸収するために、実務上一歩手前に引いた安全策です。これらの数字はコード署名には適用されません。CA/B Forum のルールが対象とするのは Web PKI であり、パッケージ署名ではありません。"
+          de: "Das hängt mit öffentlich vertrauenswürdigen Web-Zertifikaten (SSL/TLS) zusammen — 398 Tage sind seit 2020 das vom CA/Browser Forum vorgeschriebene Maximum für Ein-Jahres-Web-Zertifikate (365 Basis + 33 Tage Puffer für Jahreswechsel und mehrere Zeitzonen); 397 Tage sind der defensive Rückzug aus der Engineering-Praxis, um einige Stunden Zeitzonenabweichung bei globalen Scannern abzufangen. Für Code-Signing gelten diese Zahlen nicht — die Regeln des CA/B Forum betreffen die Web-PKI, nicht das Signieren von Paketen."
+          ko: "공개적으로 신뢰받는 웹 인증서(SSL/TLS)와 관련이 있습니다. 398일은 2020년부터 CA/Browser Forum이 의무화한 1년짜리 웹 인증서의 최대 유효 기간(기본 365일 + 연도 경계 / 다중 시간대를 위한 33일의 여유)입니다. 397일은 전 세계 스캐너의 몇 시간가량의 시간대 편차를 흡수하기 위해 엔지니어링 실무에서 방어적으로 한발 물러선 값입니다. 이 수치는 코드 서명에는 적용되지 않습니다. CA/B Forum 규칙은 패키지 서명이 아니라 Web PKI를 대상으로 합니다."
+          pl: "Ma to związek z publicznie zaufanymi certyfikatami webowymi (SSL/TLS) — od 2020 roku 398 dni to narzucone przez CA/Browser Forum maksimum dla rocznych certyfikatów webowych (365 dni bazowo + 33 dni buforu na przełom roku i różne strefy czasowe); 397 dni to stosowane w praktyce inżynierskiej asekuracyjne skrócenie, które pochłania kilka godzin rozjazdu stref czasowych w globalnych skanerach. Liczby te nie dotyczą podpisywania kodu — reguły CA/B Forum obejmują Web PKI, a nie podpisywanie pakietów."
+          pt-br: "Isso está ligado aos certificados Web de confiança pública (SSL/TLS) — 398 dias é, desde 2020, o máximo imposto pelo CA/Browser Forum para certificados Web de um ano (365 de base + 33 dias de margem para virada de ano / múltiplos fusos horários); 397 dias é o recuo defensivo adotado na prática de engenharia para absorver algumas horas de desvio de fuso horário em scanners globais. Esses números não se aplicam à assinatura de código — as regras do CA/B Forum abrangem a PKI da Web, não a assinatura de pacotes."
+          pt-pt: "Está ligado aos certificados Web de confiança pública (SSL/TLS) — desde 2020, 398 dias é o máximo imposto pelo CA/Browser Forum para certificados Web de um ano (365 de base + margem de 33 dias para a passagem de ano / múltiplos fusos horários); 397 dias é o recuo defensivo da prática de engenharia para absorver algumas horas de desvio de fuso horário nos analisadores globais. Estes números não se aplicam à assinatura de código — as regras do CA/B Forum abrangem a PKI da Web, não a assinatura de pacotes."
         confidence: 9
         reference:
           - docs/4-annual-key-strategy-explained.en.md
@@ -43,6 +78,13 @@ id: x-gpg-4-annual-key-strategy-explained
       - id: ssl-tls-2026-changes
         question:
           en: What changed for SSL/TLS certificates in 2026, and does code signing get affected?
+          es: "¿Qué cambió en 2026 para los certificados SSL/TLS y afecta a la firma de código?"
+          ja: "2026 年に SSL/TLS 証明書は何が変わったのか。コード署名にも影響するのか？"
+          de: "Was hat sich 2026 bei SSL/TLS-Zertifikaten geändert, und ist Code-Signing davon betroffen?"
+          ko: "2026년에 SSL/TLS 인증서는 무엇이 달라졌으며, 코드 서명도 영향을 받습니까?"
+          pl: "Co zmieniło się w certyfikatach SSL/TLS w 2026 roku i czy dotyczy to podpisywania kodu?"
+          pt-br: "O que mudou nos certificados SSL/TLS em 2026, e a assinatura de código é afetada?"
+          pt-pt: "O que mudou nos certificados SSL/TLS em 2026 e a assinatura de código é afetada?"
         answer:
           en: |
             Since March 2026 publicly-trusted Web certificates are
@@ -53,6 +95,13 @@ id: x-gpg-4-annual-key-strategy-explained
             specifications classify package signing and code signing
             as infrastructure anchors, exempt from the Web-certificate
             lifetime-reduction program.
+          es: "Desde marzo de 2026, los certificados web de confianza pública tienen un límite de menos de 200 días (camino de unos 100 días en 2027); el objetivo es eliminar las claves de larga duración mediante la automatización. La firma de código queda expresamente excluida: los programas internacionales de certificados raíz y las especificaciones de auditoría de seguridad a nivel de sistema operativo clasifican la firma de paquetes y la firma de código como anclas de infraestructura, exentas del programa de reducción de la vigencia de los certificados web."
+          ja: "2026 年 3 月以降、公的に信頼される Web 証明書の有効期間は 200 日未満に制限されています（2027 年には約 100 日に向かいます）。狙いは、自動化によって長期鍵をなくすことです。コード署名は明確に対象外とされています。国際的なルート証明書プログラムや OS レベルのセキュリティ監査仕様では、パッケージ署名とコード署名はインフラのアンカーに分類され、Web 証明書の有効期間短縮の取り組みから除外されています。"
+          de: "Seit März 2026 ist die Laufzeit öffentlich vertrauenswürdiger Web-Zertifikate auf unter 200 Tage begrenzt (2027 geht es in Richtung ~100 Tage) — Ziel ist es, Langzeitschlüssel durch Automatisierung abzuschaffen. Code-Signing ist ausdrücklich ausgenommen: Internationale Root-Zertifikatsprogramme und Spezifikationen für Sicherheitsaudits auf OS-Ebene stufen Paket- und Code-Signierung als Infrastrukturanker ein, die vom Programm zur Verkürzung der Laufzeiten von Web-Zertifikaten ausgenommen sind."
+          ko: "2026년 3월부터 공개적으로 신뢰받는 웹 인증서의 유효 기간은 200일 미만으로 제한됩니다(2027년에는 약 100일 수준으로 향합니다). 목표는 자동화를 통해 장기 키를 없애는 것입니다. 코드 서명은 명시적으로 제외됩니다. 국제 루트 인증서 프로그램과 OS 수준의 보안 감사 규격은 패키지 서명과 코드 서명을 인프라 앵커로 분류하며, 웹 인증서 유효 기간 단축 프로그램의 적용 대상에서 제외합니다."
+          pl: "Od marca 2026 roku publicznie zaufane certyfikaty webowe mogą być ważne krócej niż 200 dni (z perspektywą ~100 dni w 2027 roku) — celem jest wyeliminowanie kluczy długoterminowych dzięki automatyzacji. Podpisywanie kodu jest wyraźnie wyłączone: międzynarodowe programy certyfikatów głównych i systemowe specyfikacje audytu bezpieczeństwa klasyfikują podpisywanie pakietów i kodu jako kotwice infrastruktury, nieobjęte programem skracania ważności certyfikatów webowych."
+          pt-br: "Desde março de 2026, os certificados Web de confiança pública têm limite inferior a 200 dias (caminhando para ~100 dias em 2027) — o objetivo é eliminar chaves de longo prazo por meio da automação. A assinatura de código é explicitamente excluída: os programas internacionais de certificados raiz e as especificações de auditoria de segurança no nível do sistema operacional classificam a assinatura de pacotes e a assinatura de código como âncoras de infraestrutura, isentas do programa de redução da validade dos certificados Web."
+          pt-pt: "Desde março de 2026, os certificados Web de confiança pública estão limitados a menos de 200 dias (a caminho de ~100 dias em 2027) — o objetivo é eliminar as chaves de longo prazo através da automatização. A assinatura de código fica explicitamente de fora: os programas internacionais de certificados raiz e as especificações de auditoria de segurança ao nível do sistema operativo classificam a assinatura de pacotes e a assinatura de código como âncoras de infraestrutura, isentas do programa de redução da duração dos certificados Web."
         confidence: 9
         reference:
           - docs/4-annual-key-strategy-explained.en.md
@@ -60,6 +109,13 @@ id: x-gpg-4-annual-key-strategy-explained
       - id: annual-key-pro-con
         question:
           en: For commercial software adopting "1-year rotation" key isolation, what are the pros and cons?
+          es: "En software comercial que adopte el aislamiento de claves con «rotación a 1 año», ¿cuáles son las ventajas e inconvenientes?"
+          ja: "商用ソフトウェアで「1 年ローテーション」の鍵隔離を採用する場合の長所と短所は？"
+          de: "Welche Vor- und Nachteile hat eine Schlüsselisolation mit „1-Jahres-Rotation“ für kommerzielle Software?"
+          ko: "상용 소프트웨어가 \"1년 교체\" 키 격리를 채택하면 어떤 장단점이 있습니까?"
+          pl: "Jakie są zalety i wady izolacji kluczy z „roczną rotacją” w oprogramowaniu komercyjnym?"
+          pt-br: "Para software comercial que adota o isolamento de chaves com \"rotação de 1 ano\", quais são os prós e contras?"
+          pt-pt: "Para software comercial que adota o isolamento de chaves com «rotação de 1 ano», quais são os prós e os contras?"
         answer:
           en: |
             Pro: high security and compliance — annual rotation aligns
@@ -74,6 +130,13 @@ id: x-gpg-4-annual-key-strategy-explained
             into the same RPM produces inconsistent behavior across
             distribution verification engines. The Trust Anchor Registry
             pattern in Q8 is the standard mitigation.
+          es: "A favor: alta seguridad y cumplimiento normativo; la rotación anual encaja con la métrica de «auditoría de seguridad anual» que exigen la mayoría de las compras de entidades financieras, administraciones y empresas públicas; incluso si se filtra la clave privada de un año, el riesgo queda totalmente contenido en ese año. En contra: fricción de compatibilidad con sistemas antiguos (si estos eliminan la clave anterior al cambiar de año, el software de versiones históricas empieza a dar errores en los análisis rutinarios de dependencias); y el dilema de la doble firma (incrustar dos claves, la antigua y la nueva, en el mismo RPM produce un comportamiento incoherente entre los motores de verificación de las distintas distribuciones). El patrón Trust Anchor Registry de la pregunta 8 es la mitigación estándar."
+          ja: "長所：高いセキュリティとコンプライアンス。年次ローテーションは、金融機関や政府・大企業の調達の多くで求められる「年次セキュリティ監査」の指標に合致します。ある年の秘密鍵が漏洩しても、リスクはその 1 年分に完全に封じ込められます。短所：旧システムとの互換性の摩擦。旧システムが年の変わり目に古い鍵を削除すると、過去バージョンのソフトウェアが定期的な依存関係スキャンでエラーを出し始めます。また、二重署名のジレンマもあります。1 つの RPM に 2 つの鍵（旧 + 新）を埋め込むと、ディストリビューションの検証エンジンによって挙動が一致しません。標準的な緩和策は、Q8 の Trust Anchor Registry パターンです。"
+          de: "Vorteil: hohe Sicherheit und Compliance — die jährliche Rotation passt zur Kennzahl „jährliches Sicherheitsaudit“, die die meisten Beschaffungsprozesse im Finanzsektor sowie bei Behörden und staatlichen Unternehmen verlangen; selbst wenn der private Schlüssel eines Jahres abfließt, bleibt das Risiko vollständig auf dieses eine Jahr begrenzt. Nachteil: Kompatibilitätsreibung bei Altsystemen — löschen Altsysteme den alten Schlüssel zum Jahreswechsel, meldet Software historischer Versionen bei routinemäßigen Abhängigkeitsscans plötzlich Fehler; Dilemma der Doppelsignatur — bettet man zwei Schlüssel (alt + neu) in dasselbe RPM ein, verhalten sich die Verifikations-Engines der Distributionen uneinheitlich. Das Muster der Trust Anchor Registry in Q8 ist die übliche Gegenmaßnahme."
+          ko: "장점: 높은 보안성과 규정 준수입니다. 연간 교체는 대부분의 금융권 및 공공·기업 조달에서 요구하는 \"Annual Security Audit\" 지표에 부합합니다. 특정 연도의 개인키가 유출되더라도 위험은 해당 연도 하나로 완전히 한정됩니다. 단점: 구형 시스템 호환성 마찰입니다. 구형 시스템이 연도가 바뀔 때 이전 키를 삭제하면, 일상적인 의존성 스캔에서 과거 버전 소프트웨어가 오류를 보고하기 시작합니다. 또한 이중 서명 딜레마가 있습니다. 하나의 RPM에 두 개의 키(이전 + 신규)를 넣으면 배포판마다 검증 엔진의 동작이 일관되지 않습니다. Q8의 Trust Anchor Registry 패턴이 표준 완화책입니다."
+          pl: "Zaleta: wysoki poziom bezpieczeństwa i zgodności — coroczna rotacja odpowiada wskaźnikowi „corocznego audytu bezpieczeństwa”, wymaganemu w większości zamówień instytucji finansowych, administracji i przedsiębiorstw państwowych; nawet jeśli wycieknie klucz prywatny z danego roku, ryzyko ogranicza się w całości do tego jednego roku. Wada: problemy ze zgodnością w starych systemach — jeśli na przełomie roku usuwają stary klucz, oprogramowanie z historycznych wersji zaczyna zgłaszać błędy podczas rutynowego skanowania zależności; dylemat podwójnego podpisu — osadzenie dwóch kluczy (starego i nowego) w tym samym pakiecie RPM powoduje niespójne zachowanie silników weryfikacji w różnych dystrybucjach. Standardowym sposobem zaradzenia temu jest wzorzec Trust Anchor Registry opisany w Q8."
+          pt-br: "Pró: alta segurança e conformidade — a rotação anual está alinhada à métrica de \"Auditoria Anual de Segurança\" exigida pela maioria das contratações do setor financeiro e de empresas governamentais; mesmo que a chave privada de um ano vaze, o risco fica totalmente contido naquele único ano. Contra: atrito de compatibilidade com sistemas antigos — se sistemas antigos apagarem a chave antiga na virada do ano, softwares de versões históricas começam a reportar erros durante varreduras rotineiras de dependências; dilema da assinatura dupla — incorporar duas chaves (antiga + nova) no mesmo RPM produz comportamento inconsistente entre os mecanismos de verificação das distribuições. O padrão Trust Anchor Registry na Q8 é a mitigação usual."
+          pt-pt: "A favor: segurança e conformidade elevadas — a rotação anual alinha-se com a métrica «Auditoria Anual de Segurança» exigida pela maioria das aquisições do setor financeiro e de entidades governamentais e empresariais; mesmo que a chave privada de um ano seja divulgada, o risco fica totalmente contido nesse único ano. Contra: atrito de compatibilidade com sistemas antigos — se os sistemas antigos eliminarem a chave anterior na passagem de ano, o software de versões históricas começa a reportar erros nas análises de rotina às dependências; dilema da dupla assinatura — incorporar duas chaves (antiga + nova) no mesmo RPM produz um comportamento inconsistente entre os motores de verificação das distribuições. O padrão Trust Anchor Registry na Q8 é a mitigação habitual."
         confidence: 9
         reference:
           - docs/4-annual-key-strategy-explained.en.md
@@ -81,6 +144,13 @@ id: x-gpg-4-annual-key-strategy-explained
       - id: annual-key-cross-year
         question:
           en: If "1-year rotation" is adopted, how does industry solve cross-year transition and historical rollback?
+          es: "Si se adopta la «rotación a 1 año», ¿cómo resuelve la industria la transición entre años y la vuelta a versiones históricas?"
+          ja: "「1 年ローテーション」を採用した場合、業界では年またぎの移行と過去版へのロールバックをどう解決しているのか？"
+          de: "Wie löst die Branche bei „1-Jahres-Rotation“ den Jahreswechsel und das Rollback auf historische Versionen?"
+          ko: "\"1년 교체\"를 채택할 경우, 업계에서는 연도 간 전환과 과거 버전 롤백을 어떻게 해결합니까?"
+          pl: "Jak branża rozwiązuje przejście między latami i powrót do starszych wersji przy „rocznej rotacji”?"
+          pt-br: "Se a \"rotação de 1 ano\" for adotada, como a indústria resolve a transição entre anos e o rollback para versões históricas?"
+          pt-pt: "Se for adotada a «rotação de 1 ano», como resolve a indústria a transição entre anos e o regresso a versões históricas?"
         answer:
           en: |
             Standard pattern is Trust Anchor Registry, with the user's
@@ -92,6 +162,13 @@ id: x-gpg-4-annual-key-strategy-explained
             to each operator's own policy. This is the mitigation that
             resolves the old-system-compatibility friction and
             dual-signing-dilemma problems.
+          es: "El patrón estándar es el Trust Anchor Registry, con el propio keyring del usuario como palanca: mantener un repositorio permanente de claves públicas que reúna todas las claves públicas anuales históricas en un único keyring, exigir a los sistemas consumidores que importen tanto la clave de este año como la del siguiente y dejar en manos de la política de cada operador la decisión de auditoría de «¿debo invalidar a la fuerza la clave antigua?». Esta es la mitigación que resuelve la fricción de compatibilidad con sistemas antiguos y el dilema de la doble firma."
+          ja: "標準的なパターンは、ユーザー自身の keyring をてことして使う Trust Anchor Registry です。過去のすべての年次公開鍵を 1 つの keyring にまとめた恒久的な公開鍵リポジトリを維持し、利用側のシステムには今年と来年の両方の鍵をインポートするよう求めます。そして「古い鍵を強制的に無効化すべきか」という監査上の判断は、各運用者自身のポリシーに委ねます。これが、旧システムとの互換性の摩擦と二重署名のジレンマを解消する緩和策です。"
+          de: "Das Standardmuster ist die Trust Anchor Registry, mit dem eigenen Keyring des Nutzers als Hebel: ein dauerhaftes Public-Key-Repository pflegen, das alle historischen Jahres-Public-Keys in einem einzigen Keyring zusammenfasst, von den Consumer-Systemen den Import sowohl des diesjährigen als auch des nächstjährigen Schlüssels verlangen und die Audit-Entscheidung „Soll ich den alten Schlüssel zwangsweise für ungültig erklären?“ der jeweiligen Richtlinie jedes Betreibers überlassen. Diese Maßnahme löst sowohl das Kompatibilitätsproblem mit Altsystemen als auch das Dilemma der Doppelsignatur."
+          ko: "표준 패턴은 사용자 자신의 keyring을 지렛대로 삼는 Trust Anchor Registry입니다. 과거의 모든 연간 공개키를 하나의 keyring으로 묶은 영구 공개키 저장소를 유지하고, 사용자 시스템에는 올해와 내년의 키를 모두 가져오도록 요구하며, \"이전 키를 강제로 무효화해야 하는가?\"에 대한 감사 판단은 각 운영자의 자체 정책에 맡깁니다. 이것이 구형 시스템 호환성 마찰과 이중 서명 딜레마 문제를 해소하는 완화책입니다."
+          pl: "Standardowym wzorcem jest Trust Anchor Registry, w którym dźwignią jest własny keyring użytkownika: utrzymuj stałe repozytorium kluczy publicznych łączące wszystkie historyczne klucze roczne w jeden keyring, wymagaj, by systemy odbiorców importowały zarówno klucz na bieżący, jak i na przyszły rok, a decyzję audytową „czy wymusić unieważnienie starego klucza?” pozostaw polityce każdego operatora. To właśnie rozwiązuje problemy ze zgodnością w starych systemach i dylemat podwójnego podpisu."
+          pt-br: "O padrão usual é o Trust Anchor Registry, tendo o keyring do próprio usuário como alavanca: manter um repositório permanente de chaves públicas que reúna todas as chaves públicas anuais históricas em um único keyring, exigir que os sistemas consumidores importem tanto a chave deste ano quanto a do próximo, e deixar a decisão de auditoria sobre \"devo invalidar à força a chave antiga?\" para a política de cada operador. Essa é a mitigação que resolve os problemas de atrito de compatibilidade com sistemas antigos e do dilema da assinatura dupla."
+          pt-pt: "O padrão habitual é o Trust Anchor Registry, usando como alavanca o keyring do próprio utilizador: manter um repositório permanente de chaves públicas que reúna todas as chaves públicas anuais históricas num único keyring, exigir que os sistemas consumidores importem tanto a chave deste ano como a do próximo e deixar à política de cada operador a decisão de auditoria sobre «devo invalidar à força a chave antiga?». É esta a mitigação que resolve os problemas do atrito de compatibilidade com sistemas antigos e do dilema da dupla assinatura."
         confidence: 9
         reference:
           - docs/4-annual-key-strategy-explained.en.md
